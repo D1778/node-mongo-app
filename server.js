@@ -27,6 +27,8 @@ app.get("/", async (req, res) => {
   res.json({ message: "Hello from Node.js + MongoDB", visits: doc.count });
 });
 
+app.get("/about", (req, res) => res.json({ app: "node-mongo-app", feature: "about route" }));
+
 app.get("/health", (req, res) => res.send("OK"));
 
 connectWithRetry().then(() => {
