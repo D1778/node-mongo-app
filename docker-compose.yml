@@ -1,0 +1,27 @@
+services:
+  app:
+    build: .
+    image: ${DOCKERHUB_USER}/node-mongo-app:v1
+    container_name: node-app
+    ports:
+      - "3001:3000"
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+    depends_on:
+      - mongo
+    networks:
+      - appnet
+
+  mongo:
+    image: mongo:7
+    container_name: node-mongo
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - appnet
+
+networks:
+  appnet:
+
+volumes:
+  mongo_data:
